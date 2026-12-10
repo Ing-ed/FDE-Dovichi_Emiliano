@@ -1,28 +1,35 @@
-# Expense Receipt Extractor & Validation (LLM + Pydantic)
+# Expense Receipt Extractor & Policy Validator
 
-Multimodal receipt and expense extraction pipeline built with **Python**, **OpenAI vision models**, and **Pydantic** schema validation, featuring a human-in-the-loop confirmation step before persisting data.
+Python pipeline for structured expense extraction from receipt images and PDFs using **Pydantic**, **OpenAI structured outputs**, and **ChromaDB** retrieval against company expense policies.
 
-## Overview
+## Architecture
 
-Processes receipt images or manual text entries to extract and normalize structured expense data (merchant, total amount, currency, category, and confidence score), presenting a clear summary for user confirmation or correction prior to storage.
-
-## Current Capabilities
-
-- **Structured extraction:** Parses receipt/expense inputs into validated schemas using Pydantic.
-- **Human-in-the-loop:** Prompts the user to confirm or adjust extracted fields before saving.
-- **Multimodal LLM support:** Designed around vision-capable models (e.g., `gpt-4o-mini` / `gpt-4o`) and text fallbacks.
-
-## Roadmap / In Progress
-
-- PDF invoice support alongside image inputs.
-- Expense & per-diem policy validation using RAG against company rules.
+1. **Input & Preprocessing (`src/contrato.py`, `src/motor.py`):** Validates file metadata and extension (`Entrada`), extracts text from PDFs (`PyPDF2`) or preprocesses images (`OpenCV`), and parses structured fields (`Salida`) via OpenAI structured outputs.
+2. **Policy Retrieval (`src/rag.py`, `docs/Politica_de_gastos.md`):** Chunks markdown expense policies with metadata (`categoria`, `rol`) and queries a persistent `ChromaDB` collection using OpenAI embeddings (`text-embedding-3-small`).
+3. **Rule Evaluation (`src/validacion.py`):** Combines extracted expense data with retrieved policy sections to return a structured decision (`APROBADO`, `RECHAZADO`, or `EN_REVISION`) and rationale (`Validator`).
 
 ## Tech Stack
 
 - **Language:** Python 3.10+
-- **Validation:** Pydantic
-- **LLM:** OpenAI multimodal models (configured via environment variables)
+- **Schema & Validation:** Pydantic
+- **LLM & Embeddings:** OpenAI API (`gpt-4o` / `gpt-4o-mini`, `text-embedding-3-small`)
+- **Vector Store & Document Processing:** ChromaDB, OpenCV, PyPDF2, python-dotenv
 
+## Project Structure
+
+```text
+├── docs/
+│   └── Politica_de_gastos.md   # Company expense & per-diem policy rules
+├── src/
+│   ├── contrato.py             # Input, extracted receipt, and validation schemas
+│   ├── motor.py                # Image/PDF preprocessing and structured extraction
+│   ├── rag.py                  # Policy ingestion and ChromaDB retrieval
+│   └── validacion.py           # Policy evaluation against retrieved rules
+├── test_data/                  # Sample receipts and edge-case test inputs
+├── pruebas.py                  # Batch evaluation script (latency, tokens, cost, validation)
+├── .env.example                # Environment variable template
+└── requirements.txt
+```
 ## Setup
 
 ```bash
@@ -31,3 +38,4 @@ cd <REPO_NAME>
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
