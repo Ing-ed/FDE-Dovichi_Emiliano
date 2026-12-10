@@ -31,7 +31,7 @@ Python pipeline for structured expense extraction from receipt images and PDFs u
 └── requirements.txt
 ```
 ## Setup
-1. **Clone the repo in your PC
+1. **Clone the repo in your PC**
 ```bash
 git clone <YOUR_REPO_URL>
 cd <REPO_NAME>
