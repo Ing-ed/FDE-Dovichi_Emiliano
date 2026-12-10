@@ -31,7 +31,7 @@ Python pipeline for structured expense extraction from receipt images and PDFs u
 └── requirements.txt
 ```
 ## Setup
-
+1. **Clone the repo in your PC
 ```bash
 git clone <YOUR_REPO_URL>
 cd <REPO_NAME>
@@ -41,12 +41,12 @@ pip install -r requirements.txt
 ```
 
 2. **Configure environment variables:**
-   Create a `.env` file in the project root (see `.env.example`):
-   ```env
-   OPENAI_API_KEY=your_openai_api_key_here
-   ```
+Create a `.env` file in the project root (see `.env.example`):
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+```
 3. **Ingest policy rules (if rebuilding the local vector store) and run evaluation cases:**
-   ```bash
-   python -m src.rag
-   python pruebas.py
-   ```
+```bash
+python -m src.rag
+python pruebas.py
+```
