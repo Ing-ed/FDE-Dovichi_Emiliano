@@ -1,26 +1,33 @@
-# Motor LLM Base y Validación Estructurada - Control de Gastos
+# Expense Receipt Extractor & Validation (LLM + Pydantic)
 
-Motor de procesamiento y extracción estructurada de comprobantes de gastos a partir de imágenes, implementando validación de esquemas con Pydantic y un flujo interactivo de confirmación humana (*Human-in-the-loop*).
+Multimodal receipt and expense extraction pipeline built with **Python**, **OpenAI vision models**, and **Pydantic** schema validation, featuring a human-in-the-loop confirmation step before persisting data.
 
----
+## Overview
 
-## 📋 Descripción del Caso
+Processes receipt images or manual text entries to extract and normalize structured expense data (merchant, total amount, currency, category, and confidence score), presenting a clear summary for user confirmation or correction prior to storage.
 
-El sistema actúa como un agente inteligente de OCR y análisis. Recibe como entrada una imagen de un ticket o comprobante de gasto (o una entrada manual de texto) y devuelve la información extraída y normalizada (comercio, monto total, moneda, categoría y nivel de confianza), junto con un mensaje claro para que el usuario confirme o corrija los datos antes de persistirlos.
+## Current Capabilities
 
----
+- **Structured extraction:** Parses receipt/expense inputs into validated schemas using Pydantic.
+- **Human-in-the-loop:** Prompts the user to confirm or adjust extracted fields before saving.
+- **Multimodal LLM support:** Designed around vision-capable models (e.g., `gpt-4o-mini` / `gpt-4o`) and text fallbacks.
 
-## 🛠️ Requisitos Previos
+## Roadmap / In Progress
 
-- **Python:** 3.10 o superior
-- **API Key:** Cuenta activa en OpenAI (o Anthropic) con acceso a modelos multimodales (ej. `gpt-4o` o `gpt-4o-mini`).
+- PDF invoice support alongside image inputs.
+- Expense & per-diem policy validation using RAG against company rules.
 
----
+## Tech Stack
 
-## ⚙️ Instalación y Configuración
+- **Language:** Python 3.10+
+- **Validation:** Pydantic
+- **LLM:** OpenAI multimodal models (configured via environment variables)
 
-1. **Clonar el repositorio y situarse en la etiqueta de la entrega:**
-   ```bash
-   git clone <URL_DE_TU_REPOSITORIO>
-   cd <NOMBRE_DEL_REPO>
-   git checkout pe2
+## Setup
+
+```bash
+git clone <YOUR_REPO_URL>
+cd <REPO_NAME>
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
