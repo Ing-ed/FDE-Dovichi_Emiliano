@@ -39,3 +39,14 @@ python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+2. **Configure environment variables:**
+   Create a `.env` file in the project root (see `.env.example`):
+   ```env
+   OPENAI_API_KEY=your_openai_api_key_here
+   ```
+3. **Ingest policy rules (if rebuilding the local vector store) and run evaluation cases:**
+   ```bash
+   python -m src.rag
+   python pruebas.py
+   ```
